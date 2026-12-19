@@ -347,6 +347,46 @@ class ReportingTests(unittest.TestCase):
                 all(len(b["programs"]) == 1 for b in planned["batches"])
             )
 
+    def test_plan_compares_only_a_base_that_has_the_suite(self) -> None:
+        """Skip the comparison against a revision without the suite."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            base = root / "base"
+            base.mkdir()
+            for tree in (root, base):
+                folder = tree / "profiles"
+                folder.mkdir()
+                (folder / "rv32i.yaml").write_text("profile: rv32i")
+            outputs = root / "outputs"
+            outputs.write_text("base=" + "b" * 40 + "\n")
+            args = argparse.Namespace(
+                candidate=root,
+                base=base,
+                scope="named",
+                workload="ci",
+                output=root / "plan.json",
+            )
+            with (
+                patch.dict("os.environ", {"GITHUB_OUTPUT": str(outputs)}),
+                patch("embench.ci.capture", return_value="a" * 40),
+            ):
+                ci.plan(args)
+                planned = json.loads(args.output.read_text())
+                self.assertNotIn("base", planned["revisions"])
+                self.assertNotIn("base", planned["available"])
+                # O Actions usa o último valor de uma saída repetida.
+                written = dict(
+                    line.split("=", 1)
+                    for line in outputs.read_text().splitlines()
+                )
+                self.assertEqual(written["base"], "")
+                (base / "embench").mkdir()
+                (base / "embench/suite.yaml").write_text("schema: 1")
+                args.base = base
+                ci.plan(args)
+            planned = json.loads(args.output.read_text())
+            self.assertEqual(planned["available"]["base"], ["rv32i"])
+
     def test_source_key_covers_scripts_and_untracked_sources(self) -> None:
         """Invalidate results when generators or new RTL change."""
         with tempfile.TemporaryDirectory() as temporary:

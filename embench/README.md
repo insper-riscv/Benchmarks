@@ -106,6 +106,7 @@ as porcentagens de instruções por programa são medidas no nosso RTL.
 O workflow `embench` executa automaticamente somente após o merge de um PR elegível em
 main. A atividade em PR e os pushes comuns em branches de funcionalidade não disparam benchmarks.
 As execuções automáticas comparam o commit resultante de main com o SHA de main anterior ao push.
+Uma base anterior à suíte (sem `embench/suite.yaml`) não é medida: a execução segue sem comparação.
 O disparo manual também aceita branches de funcionalidade: selecione a branch em
 `Actions > embench > Run workflow`, deixe `compare_ref=main` e escolha
 `scope=named, workload=ci` para a suíte normal. Isso testa a branch selecionada

@@ -105,6 +105,7 @@ the per-program instruction percentages are measured on our RTL.
 The `embench` workflow runs automatically only after an eligible PR merge into
 main. PR activity and ordinary feature-branch pushes do not trigger benchmarks.
 Automatic runs compare the resulting main commit with the main-before push SHA.
+A base that predates the suite (no `embench/suite.yaml`) is not measured: the run goes on without a comparison.
 Manual dispatch also accepts feature branches: select the branch in
 `Actions > embench > Run workflow`, leave `compare_ref=main`, and choose
 `scope=named, workload=ci` for the normal suite. This tests the selected branch
