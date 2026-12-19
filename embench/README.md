@@ -165,7 +165,7 @@ unidades explícitas de contagem e porcentagem.
 
 Todos os jobs usam permissões somente leitura no repositório e nenhuma credencial de implantação.
 Todos os jobs de benchmark executam em máquinas hospedadas do GitHub, sem acesso a placas.
-O workflow `embench` não faz merges nem commits automáticos; o `embench-comment` publica o resultado em um comentário no PR mesclado. As
+O workflow `embench` não faz merges nem commits automáticos; o `embench-comment` publica o resultado em um comentário no PR mesclado, para os perfis `rv32*` e `mc*`. As
 verificações de CI existentes permanecem intactas.
 
 ## 3. Reprodução local

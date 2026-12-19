@@ -164,7 +164,7 @@ explicit count/percentage units.
 
 All jobs use read-only repository permissions and no deployment credentials.
 All benchmark jobs run on hosted GitHub machines, without board access.
-The `embench` workflow makes no merges or automatic commits; `embench-comment` posts the result as a comment on the merged PR. Existing
+The `embench` workflow makes no merges or automatic commits; `embench-comment` posts the result as a comment on the merged PR, for the `rv32*` and `mc*` profiles. Existing
 CI checks remain intact.
 
 ## 3. Local reproduction
