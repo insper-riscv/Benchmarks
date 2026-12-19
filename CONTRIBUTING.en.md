@@ -21,6 +21,7 @@ uv run python -m unittest embench.test_reporting embench.test_score embench.test
 riscv-tools --root . check-paths --manifest paths.yaml
 riscv-tools --root . check-guides --lang markdown
 riscv-tools --root . check-tree --kind tests
+riscv-tools --root . check-names
 ```
 
 ---
