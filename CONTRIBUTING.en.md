@@ -17,7 +17,7 @@ This document gathers what is specific to the `Benchmarks` repository. The codin
 
 ```bash
 git submodule update --init --recursive
-python -m unittest embench.test_reporting embench.test_score embench.test_workflow_policy embench.test_platform
+uv run python -m unittest embench.test_reporting embench.test_score embench.test_workflow_policy embench.test_platform
 riscv-tools --root . check-paths --manifest paths.yaml
 riscv-tools --root . check-guides --lang markdown
 riscv-tools --root . check-tree --kind tests
