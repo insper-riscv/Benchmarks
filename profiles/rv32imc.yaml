@@ -1,0 +1,9 @@
+# Comprimidas (C, que sem F e D é a Zca) sobre RV32IM.
+profile: rv32imc
+extensions: [I, M, C]
+config:
+  ISA_M: true
+  ISA_ZMMUL: true
+  ISA_C: true
+  ISA_ZCA: true
+generics: {}

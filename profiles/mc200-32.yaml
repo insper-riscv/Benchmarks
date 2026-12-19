@@ -1,0 +1,25 @@
+# Perfil MC200-32: o MC100-32 com B, Zcb, Zcmp, Zcmt e U.
+profile: mc200-32
+extensions: [I, M, Zca, Zicsr, Zicntr, Zihpm, Zifencei, Zicclsm, B, Zcb, Zcmp, Zcmt]
+config:
+  ISA_M: true
+  ISA_ZMMUL: true
+  ISA_ZCA: true
+  ISA_ZICSR: true
+  ISA_ZICNTR: true
+  ISA_ZIHPM: true
+  ISA_ZIFENCEI: true
+  ISA_ZICCLSM: true
+  ISA_ZTSO: true
+  PRIV_M_INTERRUPTS: true
+  PRIV_ACCESS_FAULTS: true
+  PRIV_PMP_ENTRIES: 16
+  ISA_B: true
+  ISA_ZBA: true
+  ISA_ZBB: true
+  ISA_ZBS: true
+  ISA_ZCB: true
+  ISA_ZCMP: true
+  ISA_ZCMT: true
+  ISA_U: true
+generics: {}

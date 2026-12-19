@@ -1,0 +1,11 @@
+# Manipulação de bits (B) sobre RV32IM.
+profile: rv32imb
+extensions: [I, M, B]
+config:
+  ISA_M: true
+  ISA_ZMMUL: true
+  ISA_B: true
+  ISA_ZBA: true
+  ISA_ZBB: true
+  ISA_ZBS: true
+generics: {}

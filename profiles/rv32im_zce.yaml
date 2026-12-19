@@ -1,0 +1,13 @@
+# Zce (Zca, Zcb, Zcmp e Zcmt) sobre RV32IM.
+profile: rv32im_zce
+extensions: [I, M, Zca, Zcb, Zcmp, Zcmt, Zicsr]
+config:
+  ISA_M: true
+  ISA_ZMMUL: true
+  ISA_ZCA: true
+  ISA_ZCB: true
+  ISA_ZCMP: true
+  ISA_ZCMT: true
+  ISA_ZCE: true
+  ISA_ZICSR: true
+generics: {}
