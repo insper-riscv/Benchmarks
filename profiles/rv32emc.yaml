@@ -1,0 +1,10 @@
+# RV32E com M e C.
+profile: rv32emc
+extensions: [E, M, C]
+config:
+  RVE: true
+  ISA_M: true
+  ISA_ZMMUL: true
+  ISA_C: true
+  ISA_ZCA: true
+generics: {}
