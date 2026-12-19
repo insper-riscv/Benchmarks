@@ -123,3 +123,10 @@ test("manual benchmarks allow branch validation without a merge", async () => {
     assert.equal(outputs.run, "true");
   }
 });
+test("accepts the MC profiles of the suite", () => {
+  for (const name of ["mc100-32", "mc200-32"]) {
+    const value = score();
+    value.profiles[0].profile = name;
+    assert.equal(validateScore(value).profiles[0].profile, name);
+  }
+});
