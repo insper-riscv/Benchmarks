@@ -57,10 +57,24 @@ def emit(name: str, value: object) -> None:
         print(f"{name}={text}")
 
 
+def baseline(base: Path | None) -> Path | None:
+    """Drop a base revision that predates the suite.
+
+    The later ``base=`` output replaces the revision that the workflow
+    wrote, so the following jobs run without a comparison.
+    """
+    if base is None or (base / "embench/suite.yaml").is_file():
+        return base
+    print("The base revision has no Embench suite; nothing to compare")
+    emit("base", "")
+    return None
+
+
 def plan(args: argparse.Namespace) -> None:
     """Plan both sides, including added and removed profiles."""
     available = {"candidate": profiles(args.candidate, args.scope)}
     names = set(available["candidate"])
+    args.base = baseline(args.base)
     if args.base:
         available["base"] = profiles(args.base, args.scope)
         names.update(available["base"])

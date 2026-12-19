@@ -11,7 +11,8 @@ Each main merge compares its resulting commit with the main-before push SHA. Pro
 are discovered from both sides' Core YAML files; unavailable profiles are
 explicitly marked. All 19 pinned Embench IoT programs run on every available
 named profile, with the same compiler, adapter, memory model and workload.
-No historical version of the Insper processor is used as the comparison.
+No historical version of the Insper processor is used as the comparison. A base
+that predates the suite has nothing to measure, so that run has no comparison.
 
 ## 1. Reading the results
 

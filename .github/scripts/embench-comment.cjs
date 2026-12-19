@@ -17,7 +17,7 @@ function validateScore(value) {
   }
   const names = new Set();
   for (const row of value.profiles) {
-    if (!/^rv32[a-z0-9_]{0,100}$/.test(row.profile) || names.has(row.profile) ||
+    if (!/^(?:rv32|mc)[a-z0-9_-]{0,100}$/.test(row.profile) || names.has(row.profile) ||
         !Number.isInteger(row.programs) || row.programs < 1 || row.programs > 1000 ||
         ![row.base_score_per_mhz, row.head_score_per_mhz, row.relative_index].every(n => Number.isFinite(n) && n > 0) ||
         !Number.isFinite(row.delta_percent) ||

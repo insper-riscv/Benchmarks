@@ -27,6 +27,10 @@ jobs:
       - name: Markdown
         run: riscv-tools --root . check-guides --lang markdown
 
+      - name: Old names (riscv-tools check-names)
+        if: ${{ !cancelled() }}
+        run: riscv-tools --root . check-names
+
   tree:
     name: "Repository: Tree"
     runs-on: ubuntu-26.04

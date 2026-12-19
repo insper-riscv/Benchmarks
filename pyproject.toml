@@ -1,6 +1,6 @@
 [project]
 name = "benchmarks"
-version = "0.1.0"
+version = "0.1.1"
 description = "Benchmarks of the Insper RISC-V processor over the profiles of the Core, in RTL simulation."
 license = "Apache-2.0"
 # Same Python as the ci-elf image of Infra, which also carries riscv-tools.
